@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1f4fd6">
+<meta name="description" content="คำนวณค่างวดเงินกู้ต่อเดือน หรือจำนวนเดือนที่ต้องผ่อน ตัวหนังสือใหญ่ อ่านง่าย">
+<meta property="og:title" content="คำนวณเงินกู้ — ผ่อนเดือนละเท่าไหร่">
+<meta property="og:description" content="ใส่เงินต้น ดอกเบี้ย จำนวนเดือน แล้วรู้ค่างวดทันที ตัวหนังสือใหญ่ อ่านง่าย">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4fd6'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23ffc83d' font-family='sans-serif' font-weight='bold'%3E%E0%B8%BF%3C/text%3E%3C/svg%3E">
 <title>คำนวณเงินกู้</title>
 <meta name="claude:search" content="เครื่องคิดเลขเงินกู้ภาษาไทยแบบตัวใหญ่ อ่านง่ายสำหรับผู้สูงอายุ ใส่เงินต้น ดอกเบี้ย และจำนวนเดือนเพื่อดูค่างวดต่อเดือน หรือใส่ค่างวดเพื่อดูว่าต้องผ่อนกี่เดือน หน้าตาสีสันสดใส แถบหัวสีน้ำเงิน การ์ดขั้นตอนมีหมายเลขสี มีปุ่มเลือกอัตราดอกเบี้ยอ้างอิงของธนาคารและปุ่มขยายขนาดตัวอักษร Loan calculator, installment calculator, mortgage payment calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,9 +95,9 @@ footer{text-align:center;font-size:.8rem;color:var(--soft);margin-top:1.5rem}
 
   <div class="card" style="--c:#f07b12">
     <label for="r"><i>2</i><span>ดอกเบี้ยต่อปี <span class="hint">พิมพ์เอง หรือกดเลือกธนาคาร</span></span></label>
-    <div class="field"><input id="r" inputmode="decimal" autocomplete="off" value="7.05"><b>% ต่อปี</b></div>
+    <div class="field"><input id="r" inputmode="decimal" autocomplete="off" value="6.575"><b>% ต่อปี</b></div>
     <div class="banks" id="banks"></div>
-    <p class="note">อัตรา MRR โดยประมาณ ใช้เพื่อเปรียบเทียบเท่านั้น อัตราจริงเปลี่ยนได้ โปรดสอบถามธนาคารก่อนกู้</p>
+    <p class="note" id="asof">อัตรา MRR อ้างอิงเท่านั้น ธนาคารปรับได้ตลอด และดอกเบี้ยที่ได้จริงขึ้นกับสัญญาของแต่ละคน โปรดสอบถามธนาคารก่อนกู้</p>
   </div>
 
   <div class="card" style="--c:#7b3fe4">
@@ -122,9 +127,10 @@ footer{text-align:center;font-size:.8rem;color:var(--soft);margin-top:1.5rem}
 </main>
 <script>
 {
+// อัตรา MRR อ้างอิง (% ต่อปี) — แก้ตัวเลขและวันที่ตรงนี้เมื่อธนาคารประกาศใหม่
+const RATES_AS_OF='พ.ย. 2569';
 const banks=[
-  ['ธ.กรุงเทพ',6.90,'#1e3a9a'],['ธ.กสิกรไทย',7.05,'#138f2d'],['ธ.ไทยพาณิชย์',7.05,'#4e2a84'],['ธ.กรุงไทย',7.07,'#0d8fc9'],
-  ['ธ.กรุงศรีฯ',7.05,'#b8860b'],['ธ.ทหารไทยธนชาต',7.10,'#e8590c'],['ธ.ออมสิน',6.65,'#d6247a'],['ธ.ก.ส.',6.875,'#2f7d32'],['ธ.อาคารสงเคราะห์',6.645,'#ef6c00']
+  ['ธ.กรุงเทพ',6.50,'#1e3a9a'],['ธ.ไทยพาณิชย์',6.575,'#4e2a84'],['ธ.กรุงไทย',6.845,'#0d8fc9']
 ];
 const $=id=>document.getElementById(id);
 const num=s=>parseFloat(String(s).replace(/[,\s]/g,''));
@@ -141,6 +147,7 @@ setFs(store.get('loan-fs')||22);
 
 // banks
 $('banks').innerHTML=banks.map(([n,r,c])=>`<button type="button" data-r="${r}" style="--b:${c}" aria-pressed="false">${n}<small>${r}%</small></button>`).join('');
+$('asof').textContent='MRR ข้อมูล ณ '+RATES_AS_OF+' · '+$('asof').textContent;
 $('banks').onclick=e=>{const b=e.target.closest('button');if(b){$('r').value=b.dataset.r;markBank(b);calc()}};
 const markBank=sel=>document.querySelectorAll('#banks button').forEach(b=>b.setAttribute('aria-pressed',b===sel));
 $('r').addEventListener('input',()=>markBank(null));
