@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4fd6">
+<title>คำนวณเงินกู้</title>
+<meta name="claude:search" content="เครื่องคิดเลขเงินกู้ภาษาไทยแบบตัวใหญ่ อ่านง่ายสำหรับผู้สูงอายุ ใส่เงินต้น ดอกเบี้ย และจำนวนเดือนเพื่อดูค่างวดต่อเดือน หรือใส่ค่างวดเพื่อดูว่าต้องผ่อนกี่เดือน หน้าตาสีสันสดใส แถบหัวสีน้ำเงิน การ์ดขั้นตอนมีหมายเลขสี มีปุ่มเลือกอัตราดอกเบี้ยอ้างอิงของธนาคารและปุ่มขยายขนาดตัวอักษร Loan calculator, installment calculator, mortgage payment calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef4ff,#0c1630);--card:light-dark(#fff,#16244a);--ink:light-dark(#14213d,#f3f6ff);--soft:light-dark(#4a5878,#b9c4e4);--blue:#1f4fd6;--blue2:light-dark(#1f4fd6,#7ea2ff);--sun:#ffc83d;--coral:#e0402a;--mint:#12a37a;--line:light-dark(#c9d6f2,#33457a);--fs:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+.top{background:var(--blue);color:#fff;padding:1.1rem 1rem 3.2rem;background-image:radial-gradient(circle at 100% 0,#ffc83d 0 2.6rem,transparent 2.7rem),radial-gradient(circle at 80% 110%,#3f6dfa 0 5rem,transparent 5.1rem)}
+.top>div,main{max-width:860px;margin:0 auto}
+.top>div{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+h1{font-size:2.1rem;line-height:1.1;margin:0;font-weight:800}
+.top p{margin:.3rem 0 0;font-size:1rem;opacity:.92}
+main{padding:0 1rem 3rem;margin-top:-2.2rem}
+.fs{display:flex;gap:.4rem;align-items:center;background:rgba(255,255,255,.15);padding:.35rem;border-radius:.8rem}
+.fs span{font-size:.8rem;margin:0 .3rem;color:#fff}
+button{font:inherit;cursor:pointer;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:.8rem;min-height:48px;padding:.3rem .9rem}
+button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+.fs button{font-weight:800;min-width:52px;background:#fff;color:#14213d;border-color:transparent}
+.fs button[aria-pressed=true]{background:var(--sun)}
+.card{background:var(--card);border-radius:1.2rem;padding:1rem 1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 4px 18px rgba(20,40,110,.1)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-bottom:1rem}
+.tabs button{font-size:1.1rem;font-weight:800;padding:.7rem;line-height:1.3;border-radius:1rem;box-shadow:0 4px 18px rgba(20,40,110,.1);border-color:transparent}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#14213d;border-color:#e0a400}
+label,.lb{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;margin:0 0 .5rem}
+label i,.lb i{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;color:#fff;font-style:normal;font-size:1.1rem;background:var(--c)}
+.hint{font-weight:400;font-size:.85rem;color:var(--soft)}
+.field{display:flex;align-items:center;border:3px solid var(--c,var(--blue));border-radius:.8rem;background:var(--card)}
+.field input{flex:1;font:inherit;font-size:1.55rem;font-weight:800;border:0;background:transparent;color:inherit;padding:.4rem .7rem;width:100%;border-radius:.8rem}
+.field b{padding:0 .8rem;font-size:1.1rem;color:var(--soft)}
+.banks{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.banks button{font-size:.9rem;padding:.3rem .7rem .3rem .6rem;line-height:1.25;text-align:left;border:2px solid var(--line);border-left:.5rem solid var(--b)}
+.banks button small{display:block;font-weight:800;font-size:1rem}
+.banks button[aria-pressed=true]{background:var(--b);color:#fff;border-color:var(--b)}
+.note{font-size:.8rem;color:var(--soft);margin:.5rem 0 0}
+.kind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.kind button{font-size:.95rem;line-height:1.3;padding:.5rem;font-weight:600}
+.kind button small{display:block;font-size:.8rem;font-weight:400;opacity:.85}
+.kind button[aria-pressed=true]{background:#7b3fe4;border-color:#7b3fe4;color:#fff}
+.go{display:block;width:100%;background:var(--coral);border-color:var(--coral);color:#fff;font-size:1.45rem;font-weight:800;min-height:66px;border-radius:1rem;box-shadow:0 6px 0 #a8281a}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #a8281a}
+.res{margin-top:1.4rem;background:var(--blue);color:#fff;border-radius:1.2rem;padding:1.2rem 1.2rem 1.3rem}
+.res .big{font-size:3rem;font-weight:800;line-height:1.1;color:var(--sun);overflow-wrap:anywhere}
+.res .lead{font-size:1.2rem;font-weight:600;margin:0 0 .2rem}
+.res .sub{font-size:1.1rem;margin:.3rem 0 1rem}
+.res dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem;margin:0;font-size:1.1rem;background:rgba(255,255,255,.12);padding:.7rem .9rem;border-radius:.8rem}
+.res dt{opacity:.9}.res dd{margin:0;font-weight:800;text-align:right}
+.bar{display:flex;height:2rem;border-radius:.6rem;overflow:hidden;margin:1rem 0 .4rem;background:rgba(255,255,255,.2)}
+.bar i{display:block;background:#3ee0a8}.bar i+i{background:#ff7a5c}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.95rem}
+.key span::before{content:"";display:inline-block;width:.9rem;height:.9rem;border-radius:3px;margin-right:.35rem;background:#3ee0a8;vertical-align:-.08rem}
+.key span+span::before{background:#ff7a5c}
+.warn{background:#fff1ec;color:#7a1d0e;border-left:.5rem solid var(--coral);padding:.9rem 1rem;font-size:1.1rem;font-weight:600;border-radius:.6rem;margin:0}
+.res:has(.warn){background:transparent;padding:0}
+footer{text-align:center;font-size:.8rem;color:var(--soft);margin-top:1.5rem}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.res{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="top"><div>
+  <div><h1>คำนวณเงินกู้</h1><p>ผ่อนเดือนละเท่าไหร่ · ผ่อนกี่เดือนถึงหมด</p></div>
+  <div class="fs" role="group" aria-label="ขนาดตัวอักษร">
+    <span>ขนาด<br>ตัวอักษร</span>
+    <button data-fs="18" style="font-size:.8rem">ก</button>
+    <button data-fs="22">ก</button>
+    <button data-fs="27" style="font-size:1.25rem">ก</button>
+    <button data-fs="32" style="font-size:1.5rem">ก</button>
+  </div>
+</div></div>
+<main>
+<div class="tabs" role="group" aria-label="เลือกสิ่งที่ต้องการรู้">
+  <button id="t1" data-mode="pay" aria-pressed="true">อยากรู้ว่า<br>ผ่อนเดือนละเท่าไหร่</button>
+  <button id="t2" data-mode="months" aria-pressed="false">อยากรู้ว่า<br>ต้องผ่อนกี่เดือน</button>
+</div>
+
+<form id="f" novalidate>
+  <div class="card" style="--c:#1f4fd6">
+    <label for="p"><i>1</i>ยอดเงินกู้ (เงินต้น)</label>
+    <div class="field"><input id="p" inputmode="decimal" autocomplete="off" value="500,000"><b>บาท</b></div>
+  </div>
+
+  <div class="card" style="--c:#f07b12">
+    <label for="r"><i>2</i><span>ดอกเบี้ยต่อปี <span class="hint">พิมพ์เอง หรือกดเลือกธนาคาร</span></span></label>
+    <div class="field"><input id="r" inputmode="decimal" autocomplete="off" value="7.05"><b>% ต่อปี</b></div>
+    <div class="banks" id="banks"></div>
+    <p class="note">อัตรา MRR โดยประมาณ ใช้เพื่อเปรียบเทียบเท่านั้น อัตราจริงเปลี่ยนได้ โปรดสอบถามธนาคารก่อนกู้</p>
+  </div>
+
+  <div class="card" style="--c:#7b3fe4">
+    <div class="lb"><i>3</i>วิธีคิดดอกเบี้ย</div>
+    <div class="kind" role="group" aria-label="วิธีคิดดอกเบี้ย">
+      <button type="button" data-kind="eff" aria-pressed="true">ลดต้นลดดอก<small>เงินกู้ธนาคาร, บ้าน</small></button>
+      <button type="button" data-kind="flat" aria-pressed="false">ดอกเบี้ยคงที่ (Flat)<small>เช่าซื้อรถ, ผ่อนสินค้า</small></button>
+    </div>
+  </div>
+
+  <div class="card" style="--c:#12a37a">
+    <div id="boxN">
+      <label for="n"><i>4</i>จำนวนเดือนที่จะผ่อน</label>
+      <div class="field"><input id="n" inputmode="numeric" autocomplete="off" value="60"><b>เดือน</b></div>
+    </div>
+    <div id="boxM" hidden>
+      <label for="m"><i>4</i>ผ่อนได้เดือนละ</label>
+      <div class="field"><input id="m" inputmode="decimal" autocomplete="off" value="10,000"><b>บาท</b></div>
+    </div>
+  </div>
+
+  <button class="go" type="submit">คำนวณ</button>
+</form>
+
+<section class="res" id="res" aria-live="polite"></section>
+<footer>ผลลัพธ์เป็นการประมาณการ ยอดจริงขึ้นกับเงื่อนไขของแต่ละธนาคาร</footer>
+</main>
+<script>
+{
+const banks=[
+  ['ธ.กรุงเทพ',6.90,'#1e3a9a'],['ธ.กสิกรไทย',7.05,'#138f2d'],['ธ.ไทยพาณิชย์',7.05,'#4e2a84'],['ธ.กรุงไทย',7.07,'#0d8fc9'],
+  ['ธ.กรุงศรีฯ',7.05,'#b8860b'],['ธ.ทหารไทยธนชาต',7.10,'#e8590c'],['ธ.ออมสิน',6.65,'#d6247a'],['ธ.ก.ส.',6.875,'#2f7d32'],['ธ.อาคารสงเคราะห์',6.645,'#ef6c00']
+];
+const $=id=>document.getElementById(id);
+const num=s=>parseFloat(String(s).replace(/[,\s]/g,''));
+const baht=v=>v.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ym=n=>{const y=Math.floor(n/12),m=n%12;return [y?y+' ปี':'',m?m+' เดือน':''].filter(Boolean).join(' ')||'0 เดือน'};
+let mode='pay',kind='eff';
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// font size
+const setFs=v=>{document.documentElement.style.setProperty('--fs',v+'px');document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs==v));store.set('loan-fs',v)};
+document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>setFs(b.dataset.fs));
+setFs(store.get('loan-fs')||22);
+
+// banks
+$('banks').innerHTML=banks.map(([n,r,c])=>`<button type="button" data-r="${r}" style="--b:${c}" aria-pressed="false">${n}<small>${r}%</small></button>`).join('');
+$('banks').onclick=e=>{const b=e.target.closest('button');if(b){$('r').value=b.dataset.r;markBank(b);calc()}};
+const markBank=sel=>document.querySelectorAll('#banks button').forEach(b=>b.setAttribute('aria-pressed',b===sel));
+$('r').addEventListener('input',()=>markBank(null));
+
+// toggles
+const press=(sel,attr,val)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;press('[data-mode]','mode',mode);$('boxN').hidden=mode!=='pay';$('boxM').hidden=mode==='pay';calc()});
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;press('[data-kind]','kind',kind);calc()});
+
+// money inputs: add commas when leaving the box
+['p','m'].forEach(id=>$(id).addEventListener('blur',()=>{const v=num($(id).value);if(v>=0)$(id).value=v.toLocaleString('en-US',{maximumFractionDigits:2})}));
+
+const warn=t=>{$('res').innerHTML=`<p class="warn">${t}</p>`};
+
+function show(lead,big,sub,P,total,n,extra){
+  const int=Math.max(0,total-P),pp=total>0?P/total*100:100;
+  $('res').innerHTML=`<p class="lead">${lead}</p><div class="big">${big}</div><p class="sub">${sub}</p>
+  <dl><dt>เงินต้น</dt><dd>${baht(P)} บาท</dd><dt>ดอกเบี้ยรวม</dt><dd>${baht(int)} บาท</dd><dt>จ่ายทั้งหมด</dt><dd>${baht(total)} บาท</dd>${extra||''}</dl>
+  <div class="bar" aria-hidden="true"><i style="width:${pp}%"></i><i style="width:${100-pp}%"></i></div>
+  <div class="key"><span>เงินต้น ${pp.toFixed(0)}%</span><span>ดอกเบี้ย ${(100-pp).toFixed(0)}%</span></div>`;
+}
+
+function calc(){
+  const P=num($('p').value),r=num($('r').value);
+  if(!(P>0))return warn('กรุณาใส่ยอดเงินกู้');
+  if(!(r>=0))return warn('กรุณาใส่ดอกเบี้ยต่อปี (ถ้าไม่มีดอกเบี้ย ใส่ 0)');
+  const i=r/1200;
+  if(mode==='pay'){
+    const n=Math.round(num($('n').value));
+    if(!(n>0))return warn('กรุณาใส่จำนวนเดือนที่จะผ่อน');
+    let M;
+    if(kind==='flat')M=(P+P*r/100*n/12)/n;
+    else M=i===0?P/n:P*i/(1-Math.pow(1+i,-n));
+    show('ผ่อนเดือนละ',baht(M)+' บาท',`ผ่อน ${n} เดือน (${ym(n)})`,P,M*n,n);
+  }else{
+    const M=num($('m').value);
+    if(!(M>0))return warn('กรุณาใส่จำนวนเงินที่ผ่อนได้ต่อเดือน');
+    let n,total,last;
+    if(kind==='flat'){
+      const mi=P*r/1200;
+      if(M<=mi)return warn(`ผ่อนเดือนละ ${baht(M)} บาท ไม่พอจ่ายดอกเบี้ย (ดอกเบี้ยเดือนละ ${baht(mi)} บาท) จึงผ่อนไม่มีวันหมด ลองเพิ่มเงินผ่อนต่อเดือน`);
+      n=Math.ceil(P/(M-mi)-1e-9);
+      total=P+mi*n;last=total-M*(n-1);
+    }else{
+      if(M<=P*i)return warn(`ผ่อนเดือนละ ${baht(M)} บาท ไม่พอจ่ายดอกเบี้ย (เดือนแรกดอกเบี้ย ${baht(P*i)} บาท) จึงผ่อนไม่มีวันหมด ลองเพิ่มเงินผ่อนต่อเดือน`);
+      let bal=P;n=0;total=0;
+      while(bal>0.005&&n<1200){const due=bal*(1+i);n++;if(due<=M){last=due;total+=due;bal=0}else{total+=M;bal=due-M}}
+    }
+    if(n>=1200)return warn('ใช้เวลาผ่อนนานเกิน 100 ปี ลองเพิ่มเงินผ่อนต่อเดือน');
+    const extra=n>1?`<dt>งวดสุดท้าย (เดือนที่ ${n})</dt><dd>${baht(last)} บาท</dd>`:'';
+    show('ต้องผ่อนประมาณ',n+' เดือน',`หรือ ${ym(n)} ผ่อนเดือนละ ${baht(M)} บาท`,P,total,n,extra);
+  }
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();calc();$('res').scrollIntoView({behavior:'smooth',block:'start'})});
+calc();
+}
+</script>
+</body>
+</html>
